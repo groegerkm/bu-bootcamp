@@ -40,4 +40,22 @@ public class ContactTest {
      Contact c = new Contact("Alan Turing", "555-0001");
         assertTrue(c.toString().contains("555-0001"));
     }
-}    
+
+  @Test
+  void twoContacts_withSameName_areIndependent() {
+      Contact contact1 = new Contact("Ada Lovelace", "+1 617 555 0101");
+      Contact contact2 = new Contact("Ada Lovelace", "+1 617 555 0102");
+      assertEquals("Ada Lovelace", contact1.getName());
+      assertEquals("Ada Lovelace", contact2.getName());
+      assertNotEquals(contact1.getPhone(), contact2.getPhone());
+  }
+
+  @Test
+  void twoContacts_withSameNameAndPhone_areNotSameObject() {
+      Contact contact1 = new Contact("Grace Hopper", "555-1234");
+      Contact contact2 = new Contact("Grace Hopper", "555-1234");
+      assertEquals(contact1.getName(), contact2.getName());
+      assertEquals(contact1.getPhone(), contact2.getPhone());
+      assertNotSame(contact1, contact2);
+  }
+}
